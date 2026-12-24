@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <meta name="description" content="The wedding invitation of Adrija G S and Abhijith Kumar S S, on Sunday, 7 February 2027, in Thiruvananthapuram.">
+  <title>Adrija &amp; Abhijith | Wedding Invitation</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f2e8;
+      --paper-light: #fffdf8;
+      --ink: #392825;
+      --muted: #79645b;
+      --maroon: #793c43;
+      --maroon-deep: #552c32;
+      --gold: #b38d54;
+      --gold-light: #dfc99e;
+      --leaf: #7d8270;
+      --rule: rgba(149, 115, 67, .35);
+      --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --script: "Segoe Script", "Bradley Hand", "Apple Chancery", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(139, 107, 69, .08) .65px, transparent .65px);
+      background-size: 7px 7px;
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.is-locked { overflow: hidden; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+
+    .petal-layer {
+      position: fixed;
+      z-index: 4;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .petal {
+      position: absolute;
+      top: -32px;
+      left: var(--left);
+      color: var(--petal-color);
+      font-size: var(--size);
+      opacity: 0;
+      line-height: 1;
+      animation: petal-drift var(--duration) linear var(--delay) infinite;
+      text-shadow: 0 1px 5px rgba(139, 107, 69, .14);
+    }
+    @keyframes petal-drift {
+      0% { opacity: 0; transform: translate3d(0, -4vh, 0) rotate(0deg); }
+      12% { opacity: .66; }
+      88% { opacity: .48; }
+      100% { opacity: 0; transform: translate3d(var(--sway), 110vh, 0) rotate(290deg); }
+    }
+
+    .welcome {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background:
+        radial-gradient(ellipse at 50% 49%, rgba(255, 253, 247, .96) 0%, rgba(247, 242, 232, .92) 42%, rgba(237, 225, 203, .95) 100%),
+        var(--paper);
+      transition: opacity .85s ease, visibility .85s ease;
+    }
+    .welcome.is-opening { opacity: 0; visibility: hidden; }
+    .welcome::before, .welcome::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+    .welcome::before {
+      inset: 13px;
+      border: 1px solid rgba(164, 128, 75, .48);
+      outline: 1px solid rgba(164, 128, 75, .18);
+      outline-offset: 5px;
+    }
+    .welcome::after {
+      width: min(74vw, 430px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 188, 136, .28), rgba(214, 188, 136, 0) 68%);
+      animation: glow 5s ease-in-out infinite alternate;
+    }
+    @keyframes glow { from { opacity: .52; transform: scale(.94); } to { opacity: 1; transform: scale(1.05); } }
+    .welcome-frame {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 590px);
+      padding: 60px 30px 54px;
+      text-align: center;
+      border: 1px solid var(--rule);
+      outline: 1px solid rgba(149, 115, 67, .2);
+      outline-offset: 8px;
+      animation: arrive 1.1s both;
+    }
+    @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .welcome-ornament, .section-ornament {
+      display: block;
+      color: var(--gold);
+      font-size: 27px;
+      line-height: 1;
+    }
+    .welcome .welcome-ornament { margin-bottom: 24px; animation: blossom 1.8s .25s both; }
+    @keyframes blossom { from { opacity: 0; transform: scale(.45) rotate(-35deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    .welcome-kicker, .eyebrow {
+      margin: 0;
+      color: var(--maroon);
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+    .welcome-kicker + .welcome-kicker { margin-top: 8px; color: var(--muted); font-size: 10px; }
+    .welcome h1 {
+      margin: 24px 0 30px;
+      color: var(--maroon-deep);
+      font-family: var(--script);
+      font-size: clamp(42px, 9vw, 66px);
+      font-weight: 400;
+      line-height: 1.16;
+    }
+    .welcome h1 span { color: var(--gold); font-family: var(--serif); font-size: .66em; font-style: italic; }
+    .open-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 25px;
+      border: 1px solid var(--gold);
+      color: var(--paper-light);
+      background: var(--maroon);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .open-button:hover { background: var(--maroon-deep); transform: translateY(-2px); }
+    .open-button:focus-visible, .music-control:focus-visible, .location-link:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+
+    main { min-height: 100vh; }
+    .page-shell { width: min(100% - 34px, 850px); margin-inline: auto; padding: 28px 0 38px; }
+    .invitation-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(42px, 8vw, 76px) clamp(22px, 8vw, 82px) 46px;
+      border: 1px solid var(--rule);
+      outline: 1px solid rgba(149, 115, 67, .2);
+      outline-offset: 5px;
+      background: rgba(255, 253, 248, .9);
+      text-align: center;
+      box-shadow: 0 18px 54px rgba(82, 57, 43, .08);
+    }
+    .invitation-card::before, .invitation-card::after {
+      position: absolute;
+      width: 125px;
+      height: 125px;
+      content: "❧";
+      color: rgba(125, 130, 112, .4);
+      font-size: 68px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .invitation-card::before { top: 10px; left: 12px; transform: rotate(-35deg); }
+    .invitation-card::after { right: 12px; bottom: 10px; transform: rotate(145deg); }
+    .top-mark { margin-bottom: 18px; color: var(--gold); font-size: 25px; }
+    .intro-copy { margin: 0 auto; max-width: 500px; color: var(--muted); font-size: 16px; font-style: italic; line-height: 1.8; }
+    .couple-name {
+      margin: 22px 0 7px;
+      color: var(--maroon);
+      font-size: clamp(23px, 5vw, 30px);
+      font-weight: 400;
+      letter-spacing: 2px;
+      line-height: 1.3;
+    }
+    .family-copy { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.8; }
+    .family-copy .address { color: var(--muted); font-size: 14px; }
+    .and-mark { margin: 26px 0; color: var(--gold); font-family: var(--script); font-size: 36px; }
+    .ornamental-rule { display: flex; align-items: center; gap: 14px; width: min(100%, 330px); margin: 37px auto; color: var(--gold); }
+    .ornamental-rule::before, .ornamental-rule::after { height: 1px; flex: 1; content: ""; background: var(--rule); }
+    .ornamental-rule span { font-size: 18px; }
+
+    .date-section {
+      position: relative;
+      margin: 0 calc(clamp(22px, 8vw, 82px) * -0.62);
+      padding: 33px 16px 35px;
+      border-block: 1px solid var(--rule);
+      background: linear-gradient(90deg, transparent, rgba(226, 211, 180, .2) 20%, rgba(226, 211, 180, .2) 80%, transparent);
+    }
+    .date-section .eyebrow { color: var(--muted); }
+    .date-day { margin: 19px 0 5px; color: var(--maroon); font-size: 13px; letter-spacing: 3px; }
+    .date-main { margin: 0; color: var(--maroon-deep); font-size: clamp(29px, 7vw, 39px); font-weight: 400; letter-spacing: 1.4px; line-height: 1.25; }
+    .date-year { color: var(--gold); }
+    .muhurtham-label { margin: 22px 0 5px; color: var(--muted); font-family: var(--script); font-size: 22px; }
+    .muhurtham-time { margin: 0; color: var(--ink); font-size: 17px; letter-spacing: 1px; }
+
+    .venue-section { padding-top: 40px; }
+    .venue-icon { display: block; width: 26px; height: 30px; margin: 0 auto 13px; color: var(--gold); }
+    .venue-section h2 { margin: 12px 0; color: var(--maroon); font-size: 12px; font-weight: 400; letter-spacing: 3px; }
+    .venue-name { margin: 0; font-size: 23px; line-height: 1.45; }
+    .venue-address { margin: 5px 0 21px; color: var(--muted); font-size: 15px; }
+    .location-link {
+      display: inline-block;
+      padding: 12px 20px;
+      border: 1px solid var(--gold);
+      color: var(--maroon);
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s ease, background .2s ease;
+    }
+    .location-link:hover { color: var(--paper-light); background: var(--maroon); }
+    .closing { padding: 44px 0 10px; }
+    .closing-copy { max-width: 500px; margin: 0 auto; color: var(--muted); font-size: 16px; font-style: italic; line-height: 1.8; }
+    .closing-regards { margin: 22px 0 5px; color: var(--muted); font-size: 14px; }
+    .closing-names { margin: 0; color: var(--maroon); font-family: var(--script); font-size: 36px; font-weight: 400; }
+    .closing .section-ornament { margin-top: 18px; font-size: 24px; }
+    .footer-note { padding-top: 20px; color: var(--muted); font-size: 10px; letter-spacing: 1.4px; text-align: center; text-transform: uppercase; }
+
+    .music-control {
+      position: fixed;
+      z-index: 6;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--paper-light);
+      background: var(--maroon);
+      box-shadow: 0 4px 14px rgba(57, 40, 37, .16);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .music-control:hover { transform: translateY(-2px); background: var(--maroon-deep); }
+    .music-control svg { width: 20px; height: 20px; }
+    .music-status {
+      position: fixed;
+      z-index: 6;
+      right: 76px;
+      bottom: max(29px, calc(env(safe-area-inset-bottom) + 11px));
+      max-width: calc(100vw - 112px);
+      padding: 7px 10px;
+      color: var(--paper-light);
+      background: var(--maroon-deep);
+      font: 12px/1.35 var(--serif);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .music-status.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 520px) {
+      .page-shell { width: calc(100% - 28px); padding-top: 18px; }
+      .invitation-card { padding: 43px 22px 34px; }
+      .invitation-card::before, .invitation-card::after { width: 80px; height: 80px; font-size: 44px; }
+      .intro-copy { font-size: 15px; }
+      .family-copy { font-size: 14px; }
+      .family-copy .address { font-size: 13px; }
+      .date-section { margin-inline: -10px; }
+      .welcome-frame { padding: 48px 18px 43px; }
+      .welcome-kicker { font-size: 10px; letter-spacing: 1.8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .petal-layer { display: none; }
+    }
+  </style>
+</head>
+<body class="is-locked">
+  <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+
+  <section class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-frame">
+      <span class="welcome-ornament" aria-hidden="true">❀</span>
+      <p class="welcome-kicker">Together with their families</p>
+      <p class="welcome-kicker">We invite you to celebrate the wedding of</p>
+      <h1 id="welcome-title">Adrija <span>&amp;</span> Abhijith</h1>
+      <button class="open-button" id="open-invitation" type="button">Open Invitation</button>
+    </div>
+  </section>
+
+  <main id="invitation" aria-hidden="true" inert>
+    <div class="page-shell">
+      <article class="invitation-card">
+        <div class="top-mark" aria-hidden="true">✤</div>
+        <p class="eyebrow">With the blessings of our parents and elders</p>
+        <div class="ornamental-rule" aria-hidden="true"><span>❀</span></div>
+        <p class="intro-copy">We cordially invite you to grace the auspicious occasion of the wedding of</p>
+
+        <section aria-labelledby="bride-name">
+          <h2 class="couple-name" id="bride-name" tabindex="-1">ADRIJA G S</h2>
+          <p class="family-copy">D/o Shajimon V P &amp; Geetha Kumari P V<br><span class="address">Shajibhavan, Karriyam, Thiruvananthapuram</span></p>
+        </section>
+        <p class="and-mark" aria-hidden="true">&amp;</p>
+        <section aria-labelledby="groom-name">
+          <h2 class="couple-name" id="groom-name">ABHIJITH KUMAR S S</h2>
+          <p class="family-copy">S/o Sheela S K &amp; (Late) Sunil Kumar K<br><span class="address">Krishna Bhavan, Vazhottukonam, Vattiyoorkavu, Thiruvananthapuram</span></p>
+        </section>
+
+        <div class="ornamental-rule" aria-hidden="true"><span>❧</span></div>
+
+        <section class="date-section" aria-labelledby="wedding-date">
+          <p class="eyebrow">The auspicious day</p>
+          <p class="date-day">SUNDAY</p>
+          <h2 class="date-main" id="wedding-date"><time datetime="2027-02-07">07 FEBRUARY <span class="date-year">2027</span></time></h2>
+          <p class="muhurtham-label">Muhurtham</p>
+          <p class="muhurtham-time">11:25 AM &amp; 12:10 PM</p>
+        </section>
+
+        <section class="venue-section" aria-labelledby="venue-title">
+          <svg class="venue-icon" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+            <path d="M12 28s9-9.2 9-17A9 9 0 0 0 3 11c0 7.8 9 17 9 17Z" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <h2 id="venue-title">VENUE</h2>
+          <p class="venue-name">T K Convention Center</p>
+          <p class="venue-address">Pothencode, Thiruvananthapuram</p>
+          <a class="location-link" id="location-link" href="https://maps.google.com/?q=T+K+Convention+Center,+Pothencode,+Thiruvananthapuram" target="_blank" rel="noopener noreferrer">View Location</a>
+        </section>
+
+        <section class="closing" aria-label="Closing wishes">
+          <div class="ornamental-rule" aria-hidden="true"><span>❀</span></div>
+          <p class="closing-copy">Your presence and blessings will make our special day even more memorable.</p>
+          <p class="closing-regards">With love and regards,</p>
+          <p class="closing-names">Adrija &amp; Abhijith</p>
+          <span class="section-ornament" aria-hidden="true">❀</span>
+        </section>
+      </article>
+      <footer class="footer-note">With love · February 2027</footer>
+    </div>
+  </main>
+
+  <audio id="wedding-music" preload="none" loop></audio>
+  <div class="music-status" id="music-status" role="status" aria-live="polite"></div>
+  <button class="music-control" id="music-control" type="button" aria-label="Play background music" aria-pressed="false" title="Play background music">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.7"/></svg>
+  </button>
+
+  <script>
+    const MUSIC_SRC = "./music/wedding-tune.mp3";
+    const MAPS_URL = "https://maps.google.com/?q=T+K+Convention+Center,+Pothencode,+Thiruvananthapuram";
+
+    const welcome = document.getElementById("welcome");
+    const invitation = document.getElementById("invitation");
+    const audio = document.getElementById("wedding-music");
+    const musicControl = document.getElementById("music-control");
+    const musicStatus = document.getElementById("music-status");
+    let volumeTimer;
+    let statusTimer;
+
+    document.getElementById("location-link").href = MAPS_URL;
+
+    function showMusicStatus(message) {
+      musicStatus.textContent = message;
+      musicStatus.classList.add("is-visible");
+      window.clearTimeout(statusTimer);
+      statusTimer = window.setTimeout(() => musicStatus.classList.remove("is-visible"), 2800);
+    }
+
+    async function playMusic() {
+      if (!MUSIC_SRC) {
+        showMusicStatus("Add your MP3 path in the page settings to enable music.");
+        return;
+      }
+      if (!audio.src) audio.src = MUSIC_SRC;
+      audio.volume = 0;
+      try {
+        await audio.play();
+        window.clearInterval(volumeTimer);
+        let volume = 0;
+        volumeTimer = window.setInterval(() => {
+          volume = Math.min(volume + 0.05, 0.65);
+          audio.volume = volume;
+          if (volume >= 0.65) window.clearInterval(volumeTimer);
+        }, 110);
+        musicControl.setAttribute("aria-label", "Pause background music");
+        musicControl.title = "Pause background music";
+        musicControl.setAttribute("aria-pressed", "true");
+      } catch {
+        showMusicStatus("Music could not be played. Check the MP3 file path.");
+      }
+    }
+
+    document.getElementById("open-invitation").addEventListener("click", () => {
+      document.body.classList.remove("is-locked");
+      invitation.removeAttribute("inert");
+      invitation.setAttribute("aria-hidden", "false");
+      welcome.classList.add("is-opening");
+      window.setTimeout(() => welcome.remove(), 900);
+      playMusic();
+      document.getElementById("bride-name").focus({ preventScroll: true });
+    });
+
+    musicControl.addEventListener("click", () => {
+      if (audio.paused) {
+        playMusic();
+      } else {
+        window.clearInterval(volumeTimer);
+        audio.pause();
+        musicControl.setAttribute("aria-label", "Play background music");
+        musicControl.title = "Play background music";
+        musicControl.setAttribute("aria-pressed", "false");
+      }
+    });
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const petalLayer = document.getElementById("petal-layer");
+      const colors = ["#c98f91", "#e2c9c4", "#c2a56f", "#f1e7d6"];
+      for (let index = 0; index < 14; index += 1) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.textContent = index % 3 === 0 ? "✿" : "❀";
+        petal.style.setProperty("--left", `${Math.random() * 100}%`);
+        petal.style.setProperty("--size", `${10 + Math.random() * 9}px`);
+        petal.style.setProperty("--duration", `${15 + Math.random() * 12}s`);
+        petal.style.setProperty("--delay", `${-Math.random() * 25}s`);
+        petal.style.setProperty("--sway", `${-45 + Math.random() * 90}px`);
+        petal.style.setProperty("--petal-color", colors[index % colors.length]);
+        petalLayer.appendChild(petal);
+      }
+    }
+  </script>
+</body>
+</html>
